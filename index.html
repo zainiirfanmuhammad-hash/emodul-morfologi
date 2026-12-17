@@ -310,18 +310,21 @@
     }
 
     /* ==========================================================================
-       MODAL LOGIN MAHASISWA
+       MODAL LOGIN MAHASISWA (WAJIB SEBELUM AKSES WEB)
        ========================================================================== */
+    body.locked {
+      overflow: hidden;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 37, 68, 0.55);
-      backdrop-filter: blur(4px);
+      background: linear-gradient(135deg, #0F2544 0%, #16325B 55%, #234982 100%);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 500;
+      z-index: 9999;
     }
 
     .modal-backdrop.active {
@@ -733,7 +736,7 @@
     }
 
     /* ==========================================================================
-       5. HALAMAN 2: MATERI PEMBELAJARAN (PBIN4106)
+       5. HALAMAN 2: MATERI PEMBELAJARAN
        ========================================================================== */
     .module-header-card {
       background: var(--bg-card);
@@ -1198,7 +1201,7 @@
     }
 
     /* ==========================================================================
-       6. HALAMAN 3: KUIS INTERAKTIF (TES FORMATIF PBIN4106)
+       6. HALAMAN 3: KUIS INTERAKTIF
        ========================================================================== */
     .quiz-card {
       background: var(--bg-card);
@@ -1453,13 +1456,11 @@
        ======================================================================== -->
   <header class="navbar">
     <div class="navbar-inner">
-      <!-- Kiri: Judul & Subjudul tanpa ikon -->
       <a class="brand-link" onclick="navigateTo('dashboard')" title="Kembali ke Dasbor Utama">
         <span class="brand-title">E-Modul Morfologi</span>
         <span class="brand-subtitle">Pembelajaran Bahasa Indonesia</span>
       </a>
 
-      <!-- Tengah: Pencarian Interaktif -->
       <div class="nav-search-wrapper">
         <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"></circle>
@@ -1475,7 +1476,6 @@
         <div id="globalSearchResults" class="search-results-dropdown"></div>
       </div>
 
-      <!-- Kanan: Notifikasi (1), Pesan/Diskusi, dan Login / Profil Mahasiswa -->
       <div class="nav-actions">
         <button class="icon-btn" id="notifBtn" onclick="togglePopover('notifPopover')" title="Notifikasi">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1491,7 +1491,6 @@
           </svg>
         </button>
 
-        <!-- Tombol Login / Kapsul Profil Dinamis -->
         <div id="authHeaderSlot"></div>
       </div>
     </div>
@@ -1511,36 +1510,45 @@
 
   <!-- Popover Pesan / Diskusi -->
   <div id="chatPopover" class="nav-popover">
-    <strong style="font-size:0.9rem; color:var(--navy-dark); display:block; margin-bottom:8px;">Forum Tanya Jawab PBIN4106</strong>
+    <strong style="font-size:0.9rem; color:var(--navy-dark); display:block; margin-bottom:8px;">Forum Tanya Jawab Morfologi</strong>
     <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">Punya pertanyaan seputar perbedaan morf, morfem, dan alomorf? Tulis catatan cepat untuk sesi diskusi.</p>
     <textarea id="quickNoteInput" placeholder="Tulis pertanyaan singkat..." style="width:100%; height:70px; padding:10px; border-radius:8px; border:1px solid var(--blue-border); font-size:0.82rem;"></textarea>
     <button onclick="sendQuickNote()" style="margin-top:8px; width:100%; padding:8px; border:none; border-radius:8px; background:var(--navy-dark); color:#fff; font-weight:700; font-size:0.82rem; cursor:pointer;">Simpan Catatan</button>
     <p id="quickNoteFeedback" style="font-size:0.76rem; color:var(--success-text); margin-top:6px; display:none;">Catatan pertanyaan tersimpan!</p>
   </div>
 
-  <!-- Modal Login / Pengaturan Profil Mahasiswa -->
-  <div id="loginModal" class="modal-backdrop" onclick="if(event.target===this) closeLoginModal()">
+  <!-- Layar Login Wajib Sebelum Mengakses Web -->
+  <div id="loginModal" class="modal-backdrop">
     <div class="modal-card">
-      <h2 class="modal-title" id="loginModalTitle">Masuk ke E-Modul</h2>
-      <p class="modal-sub" id="loginModalSub">Masukkan nama dan NIM Anda untuk menyimpan progres belajar pribadi di perangkat ini.</p>
-
-      <div class="form-group">
-        <label for="loginNameInput">Nama Lengkap</label>
-        <input type="text" id="loginNameInput" class="form-control" placeholder="Contoh: Muhammad Zaini Irfan" />
+      <div style="text-align:center; margin-bottom:18px;">
+        <span style="display:inline-block; background:var(--blue-soft); color:var(--navy-dark); font-size:0.74rem; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:0.04em; margin-bottom:10px;">
+          E-MODUL MORFOLOGI
+        </span>
+        <h2 class="modal-title" id="loginModalTitle">Masuk Mahasiswa</h2>
+        <p class="modal-sub" id="loginModalSub" style="margin-bottom:0;">
+          Masukkan <strong>Nama Lengkap</strong> dan <strong>NIM</strong> Anda untuk mengakses materi dan dasbor pembelajaran.
+        </p>
       </div>
 
       <div class="form-group">
-        <label for="loginNimInput">NIM (Opsional)</label>
-        <input type="text" id="loginNimInput" class="form-control" placeholder="Contoh: 2310116210001" />
+        <label for="loginNameInput">Nama Lengkap <span style="color:var(--danger-text);">*</span></label>
+        <input type="text" id="loginNameInput" class="form-control" placeholder="Contoh: Muhammad Zaini Irfan" required />
       </div>
 
-      <div style="display:flex; gap:10px; margin-top:18px;">
-        <button type="button" class="btn-pdf-navy" style="flex:1; justify-content:center;" onclick="saveUserLogin()">Simpan &amp; Masuk</button>
-        <button type="button" class="btn-outline-navy" onclick="closeLoginModal()">Batal</button>
+      <div class="form-group">
+        <label for="loginNimInput">NIM <span style="color:var(--danger-text);">*</span></label>
+        <input type="text" id="loginNimInput" class="form-control" placeholder="Contoh: 2310116210001" required />
+      </div>
+
+      <div style="margin-top:20px;">
+        <button type="button" class="btn-pdf-navy" style="width:100%; justify-content:center; padding:12px;" onclick="saveUserLogin()">
+          Masuk ke Dasbor Utama →
+        </button>
       </div>
 
       <div id="logoutSection" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--blue-soft); text-align:center;">
-        <button type="button" onclick="logoutUser()" style="background:none; border:none; color:var(--danger-text); font-size:0.82rem; font-weight:700; cursor:pointer;">Keluar dari Akun Ini</button>
+        <button type="button" class="btn-outline-navy" style="margin-right:8px;" onclick="closeLoginModal()">Kembali</button>
+        <button type="button" onclick="logoutUser()" style="background:none; border:none; color:var(--danger-text); font-size:0.82rem; font-weight:700; cursor:pointer;">Keluar Akun</button>
       </div>
     </div>
   </div>
@@ -1556,18 +1564,16 @@
       <button class="subnav-pill" data-nav="tugas" onclick="navigateTo('tugas')">Tugas</button>
     </nav>
 
-    <!-- ======================================================================
-         HALAMAN 1: DASBOR UTAMA (BERANDA)
-         ====================================================================== -->
+    <!-- HALAMAN 1: DASBOR UTAMA -->
     <section id="view-dashboard" class="view-section active">
       <div class="hero-banner">
         <div>
-          <span class="hero-badge">PBIN4106 • MORFOLOGI BAHASA INDONESIA</span>
+          <span class="hero-badge">MORFOLOGI BAHASA INDONESIA</span>
           <h1 class="hero-title" id="heroGreetingTitle">Selamat Datang, Mahasiswa!</h1>
           <p class="hero-subtitle">Media Pembelajaran Inovatif Bahasa Indonesia • Siap belajar hari ini?</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="hero-quick-btn" onclick="continueLastMaterial()">Lanjutkan Belajar →</button>
-            <button id="heroLoginPromptBtn" class="hero-quick-btn" style="background:rgba(255,255,255,0.16); color:#FFFFFF;" onclick="openLoginModal()">Masuk / Isi Nama</button>
+            <button id="heroLoginPromptBtn" class="hero-quick-btn" style="background:rgba(255,255,255,0.16); color:#FFFFFF; display:none;" onclick="openLoginModal()">Masuk / Isi Nama</button>
           </div>
         </div>
 
@@ -1654,7 +1660,7 @@
             <span>Materi Terakhir Dipelajari</span>
           </div>
           <div class="recent-box">
-            <span class="recent-tag" id="lastReadTag">MODUL 1 • PBIN4106</span>
+            <span class="recent-tag" id="lastReadTag">MODUL 1 • MORFOLOGI</span>
             <h3 class="recent-title" id="lastReadTitle">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</h3>
             <p class="recent-meta" id="lastReadMeta">Penulis: Drs. Joko Santoso, M.Hum. • Siap dibaca</p>
             <button class="btn-outline-navy" onclick="continueLastMaterial()">Buka Materi Ini →</button>
@@ -1678,14 +1684,12 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         HALAMAN 2: MATERI PEMBELAJARAN (MODUL PBIN4106 / MODUL 1)
-         ====================================================================== -->
+    <!-- HALAMAN 2: MATERI PEMBELAJARAN -->
     <section id="view-materi" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row">
           <div>
-            <div class="module-kicker">PEMBELAJARAN • PBIN4106</div>
+            <div class="module-kicker">PEMBELAJARAN • MODUL 1</div>
             <h1 class="module-heading">Materi Pembelajaran</h1>
             <p class="module-sub">Pilih bab, buka materi, dan lanjutkan pembelajaran secara berurutan.</p>
           </div>
@@ -1751,7 +1755,7 @@
         <h2 class="reader-title" id="readerTitle">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</h2>
         <div class="reader-meta">
           <span>Penulis: <strong>Drs. Joko Santoso, M.Hum.</strong></span>
-          <span>Mata Kuliah: <strong>Morfologi Bahasa Indonesia (PBIN4106)</strong></span>
+          <span>Mata Kuliah: <strong>Morfologi Bahasa Indonesia</strong></span>
           <span id="readerStatusBadge" style="color:var(--success-text); font-weight:700;">✓ Terbaca</span>
         </div>
 
@@ -1764,14 +1768,12 @@
       </article>
     </section>
 
-    <!-- ======================================================================
-         HALAMAN 3: KUIS INTERAKTIF (TES FORMATIF PBIN4106 MODUL 1)
-         ====================================================================== -->
+    <!-- HALAMAN 3: KUIS INTERAKTIF -->
     <section id="view-kuis" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row" style="margin-bottom:0;">
           <div>
-            <div class="module-kicker">EVALUASI FORMATIF • PBIN4106</div>
+            <div class="module-kicker">EVALUASI FORMATIF • MODUL 1</div>
             <h1 class="module-heading">Kuis Interaktif Modul 1</h1>
             <p class="module-sub">Latihan mandiri 10 soal pilihan ganda (KB 1 – KB 3). Setelah berlatih, kirimkan jawaban resmi Anda melalui Google Forms.</p>
           </div>
@@ -1779,7 +1781,6 @@
         </div>
       </div>
 
-      <!-- Banner Hasil Skor -->
       <div class="score-banner" id="quizScoreBanner">
         <div>
           <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--blue-accent);">Hasil Latihan Mandiri</span>
@@ -1803,14 +1804,12 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         HALAMAN 4: TUGAS ANALISIS MORFOLOGI
-         ====================================================================== -->
+    <!-- HALAMAN 4: TUGAS ANALISIS MORFOLOGI -->
     <section id="view-tugas" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row" style="margin-bottom:0;">
           <div>
-            <div class="module-kicker">LATIHAN MANDIRI • PBIN4106</div>
+            <div class="module-kicker">LATIHAN MANDIRI • MODUL 1</div>
             <h1 class="module-heading">Tugas Analisis Morfologi</h1>
             <p class="module-sub">Susun draf jawaban analisis di bawah ini, lalu kirimkan hasil akhirnya ke formulir pengumpulan dosen.</p>
           </div>
@@ -1818,7 +1817,6 @@
         </div>
       </div>
 
-      <!-- Banner Pengumpulan Resmi ke Google Forms -->
       <div class="gform-banner">
         <div>
           <strong style="font-size:0.98rem; color:var(--navy-dark); display:block;">Pengumpulan Tugas Resmi (Google Forms)</strong>
@@ -1831,18 +1829,11 @@
     </section>
   </main>
 
-  <!-- Kontainer Khusus Print PDF A4 -->
   <div id="print-container"></div>
 
   <script>
-    /* ========================================================================
-       KONFIGURASI TAUTAN GOOGLE FORMS
-       ======================================================================== */
     const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe2Be3BJKPKVchVINdwy-bpaPqpKh4dNJoCRD7CQPeq5-wVGA/viewform';
 
-    /* ========================================================================
-       DATA MODUL 1 PBIN4106 (MUDAH DIEDIT OLEH PENGAJAR / PENGEMBANG)
-       ======================================================================== */
     const MODULE_DATA = [
       {
         id: 'kb1',
@@ -2040,7 +2031,7 @@
         content: `
           <h3>1. Intisari Modul 1</h3>
           <div class="concept-callout">
-            <div class="concept-callout-title">Poin-Poin Kunci PBIN4106 Modul 1</div>
+            <div class="concept-callout-title">Poin-Poin Kunci Modul 1</div>
             <ol style="margin-bottom:0;">
               <li><strong>Morfologi</strong> adalah cabang linguistik (bagian dari tata bahasa) yang mengkaji seluk-beluk struktur internal kata serta pengaruh perubahan bentuk kata terhadap golongan dan arti kata.</li>
               <li><strong>Satuan lingual</strong> yang menjadi batas kajian morfologi dimulai dari satuan gramatik terkecil berupa <strong>morfem</strong> hingga satuan bebas terkecil berupa <strong>kata</strong>.</li>
@@ -2104,9 +2095,6 @@
       }
     ];
 
-    /* ========================================================================
-       DATA SOAL KUIS (10 SOAL TES FORMATIF MODUL 1 PBIN4106)
-       ======================================================================== */
     const QUIZ_DATA = [
       {
         q: 'Menurut M. Ramlan, objek kajian utama dalam ilmu morfologi adalah...',
@@ -2121,45 +2109,25 @@
       },
       {
         q: 'Dalam pembagian cabang-cabang ilmu linguistik, morfologi dan sintaksis berada di bawah satu payung kajian yang sama, yaitu...',
-        options: [
-          'Fonologi',
-          'Semantik',
-          'Tata Bahasa (Gramatika)',
-          'Leksikografi'
-        ],
+        options: ['Fonologi', 'Semantik', 'Tata Bahasa (Gramatika)', 'Leksikografi'],
         answer: 2,
         explanation: 'Linguistik terbagi atas Fonologi, Tata Bahasa (Gramatika), dan Semantik. Tata bahasa mencakup Morfologi (struktur kata) dan Sintaksis (struktur kalimat).'
       },
       {
         q: 'Satuan lingual terkecil yang sudah memiliki makna (baik makna leksikal maupun gramatikal) disebut...',
-        options: [
-          'Fonem',
-          'Silabel (suku kata)',
-          'Morfem',
-          'Frasa'
-        ],
+        options: ['Fonem', 'Silabel (suku kata)', 'Morfem', 'Frasa'],
         answer: 2,
         explanation: 'Fonem hanya berfungsi sebagai pembeda makna dan belum bermakna sendiri, sedangkan morfem adalah satuan gramatik terkecil yang sudah memiliki makna.'
       },
       {
         q: 'Batas tertinggi satuan lingual yang masih menjadi objek kajian morfologi adalah...',
-        options: [
-          'Morfem',
-          'Kata',
-          'Frasa',
-          'Klausa'
-        ],
+        options: ['Morfem', 'Kata', 'Frasa', 'Klausa'],
         answer: 1,
         explanation: 'Kajian morfologi dimulai dari morfem sebagai satuan terkecil dan berakhir pada kata sebagai satuan terbesar. Satuan di atas kata (frasa, klausa, kalimat) dikaji dalam sintaksis.'
       },
       {
         q: 'Perubahan fonem /s/ menjadi /ny/ pada proses pengimbuhan {meN-} + sapu → menyapu merupakan peristiwa yang dikaji dalam bidang...',
-        options: [
-          'Morfosintaksis',
-          'Morfofonemik',
-          'Leksikologi',
-          'Etimologi'
-        ],
+        options: ['Morfosintaksis', 'Morfofonemik', 'Leksikologi', 'Etimologi'],
         answer: 1,
         explanation: 'Morfofonemik mengkaji perubahan fonem yang muncul akibat pertemuan morfem dengan morfem lain dalam suatu proses morfologis.'
       },
@@ -2187,42 +2155,24 @@
       },
       {
         q: 'Konvensi penulisan simbol {...} dalam analisis morfologi digunakan untuk menandai...',
-        options: [
-          'Morf (wujud konkret)',
-          'Fonem',
-          'Morfem (satuan abstrak)',
-          'Transkripsi fonetis'
-        ],
+        options: ['Morf (wujud konkret)', 'Fonem', 'Morfem (satuan abstrak)', 'Transkripsi fonetis'],
         answer: 2,
         explanation: 'Kurung kurawal {...} menandai morfem sebagai satuan gramatik abstrak, sedangkan garis miring /.../ menandai morf atau fonem.'
       },
       {
         q: 'Bentuk "ku-" dan "-nya" pada kalimat "Buku itu sudah kubaca kemarin sore dan sampulnya sangat rapi" tergolong sebagai...',
-        options: [
-          'Afiks derivasional',
-          'Morfem bebas',
-          'Klitik (proklitik dan enklitik)',
-          'Proleksem'
-        ],
+        options: ['Afiks derivasional', 'Morfem bebas', 'Klitik (proklitik dan enklitik)', 'Proleksem'],
         answer: 2,
         explanation: '"ku-" adalah proklitik (menempel di depan kata) dan "-nya" adalah enklitik (menempel di belakang kata). Keduanya terikat secara fonologis tetapi memiliki fungsi sintaktis.'
       },
       {
         q: 'Unsur terikat bermakna leksikal seperti maha-, tuna-, dan swa- pada kata mahasiswa, tunawisma, dan swadaya disebut...',
-        options: [
-          'Partikel penegas',
-          'Proleksem',
-          'Enklitik',
-          'Infiks'
-        ],
+        options: ['Partikel penegas', 'Proleksem', 'Enklitik', 'Infiks'],
         answer: 1,
         explanation: 'Proleksem adalah bentuk terikat yang membawa makna leksikal dan hanya hadir bersama unsur lain dalam pembentukan kata kompleks.'
       }
     ];
 
-    /* ========================================================================
-       DATA TUGAS MODUL 1 PBIN4106
-       ======================================================================== */
     const TASKS_DATA = [
       {
         id: 'tugas1',
@@ -2247,13 +2197,10 @@
       }
     ];
 
-    /* ========================================================================
-       MANAJEMEN STATE & LOCALSTORAGE
-       ======================================================================== */
-    const STORAGE_KEY = 'emodul_morfologi_pbin4106_v2';
+    const STORAGE_KEY = 'emodul_morfologi_v3';
 
     const defaultState = {
-      user: null, // { name: '...', nim: '...' } atau null jika belum login
+      user: null,
       currentView: 'dashboard',
       currentChapterIndex: 0,
       readChapters: ['kb1'],
@@ -2265,8 +2212,8 @@
       announcements: [
         {
           date: '17 Desember 2026',
-          title: 'Selamat Datang di E-Modul Morfologi (PBIN4106)',
-          body: 'Silakan klik tombol Masuk di kanan atas untuk mencatat identitas Anda, pelajari Modul 1, lalu kirimkan hasil kuis & tugas melalui Google Forms.'
+          title: 'Selamat Datang di E-Modul Morfologi',
+          body: 'Pelajari seluruh kegiatan belajar di Modul 1, berlatih kuis interaktif, lalu kirimkan hasil kuis & tugas melalui Google Forms.'
         },
         {
           date: '16 Desember 2026',
@@ -2281,9 +2228,7 @@
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          return { ...defaultState, ...JSON.parse(saved) };
-        }
+        if (saved) return { ...defaultState, ...JSON.parse(saved) };
       } catch (e) {
         console.warn('Gagal memuat localStorage:', e);
       }
@@ -2301,38 +2246,35 @@
     }
 
     /* ========================================================================
-       SISTEM LOGIN / PROFIL MAHASISWA
+       SISTEM LOGIN WAJIB NAMA & NIM
        ======================================================================== */
     function updateAuthUI() {
       const slot = document.getElementById('authHeaderSlot');
       const heroTitle = document.getElementById('heroGreetingTitle');
       const heroLoginBtn = document.getElementById('heroLoginPromptBtn');
+      const modal = document.getElementById('loginModal');
 
-      if (appState.user && appState.user.name) {
+      if (appState.user && appState.user.name && appState.user.nim) {
         const fullName = appState.user.name.trim();
         const firstName = fullName.split(' ')[0];
         const initial = fullName.charAt(0).toUpperCase();
-        const roleLabel = appState.user.nim ? `NIM: ${appState.user.nim}` : 'Mahasiswa';
 
         slot.innerHTML = `
-          <button type="button" class="profile-pill" onclick="openLoginModal()" title="Klik untuk ubah profil atau keluar">
+          <button type="button" class="profile-pill" onclick="openLoginModal()" title="Profil Mahasiswa">
             <div class="profile-avatar">${initial}</div>
             <div class="profile-info">
               <span class="profile-name">${firstName}</span>
-              <span class="profile-role">${roleLabel}</span>
+              <span class="profile-role">NIM: ${appState.user.nim}</span>
             </div>
           </button>
         `;
         heroTitle.textContent = `Selamat Datang, ${firstName}!`;
         if (heroLoginBtn) heroLoginBtn.style.display = 'none';
+        document.body.classList.remove('locked');
+        modal.classList.remove('active');
       } else {
-        slot.innerHTML = `
-          <button type="button" class="profile-pill logged-out" onclick="openLoginModal()">
-            Masuk
-          </button>
-        `;
-        heroTitle.textContent = 'Selamat Datang, Mahasiswa!';
-        if (heroLoginBtn) heroLoginBtn.style.display = 'inline-block';
+        document.body.classList.add('locked');
+        openLoginModal();
       }
     }
 
@@ -2344,15 +2286,15 @@
       const nimInput = document.getElementById('loginNimInput');
       const logoutSec = document.getElementById('logoutSection');
 
-      if (appState.user && appState.user.name) {
+      if (appState.user && appState.user.name && appState.user.nim) {
         title.textContent = 'Profil Mahasiswa';
         sub.textContent = 'Perbarui nama atau NIM Anda yang tampil di dasbor.';
         nameInput.value = appState.user.name;
-        nimInput.value = appState.user.nim || '';
+        nimInput.value = appState.user.nim;
         logoutSec.style.display = 'block';
       } else {
-        title.textContent = 'Masuk ke E-Modul';
-        sub.textContent = 'Masukkan nama dan NIM Anda untuk menyimpan progres belajar pribadi di perangkat ini.';
+        title.textContent = 'Masuk Mahasiswa';
+        sub.textContent = 'Masukkan Nama Lengkap dan NIM Anda untuk mengakses materi dan dasbor pembelajaran.';
         nameInput.value = '';
         nimInput.value = '';
         logoutSec.style.display = 'none';
@@ -2363,24 +2305,27 @@
     }
 
     function closeLoginModal() {
-      document.getElementById('loginModal').classList.remove('active');
+      if (appState.user && appState.user.name && appState.user.nim) {
+        document.getElementById('loginModal').classList.remove('active');
+        document.body.classList.remove('locked');
+      }
     }
 
     function saveUserLogin() {
       const nameVal = document.getElementById('loginNameInput').value.trim();
       const nimVal = document.getElementById('loginNimInput').value.trim();
-      if (!nameVal) {
-        alert('Silakan masukkan nama lengkap Anda terlebih dahulu.');
+      if (!nameVal || !nimVal) {
+        alert('Nama Lengkap dan NIM wajib diisi untuk masuk ke E-Modul Morfologi.');
         return;
       }
       appState.user = { name: nameVal, nim: nimVal };
-      closeLoginModal();
+      appState.currentView = 'dashboard';
       saveState();
+      navigateTo('dashboard');
     }
 
     function logoutUser() {
       appState.user = null;
-      closeLoginModal();
       saveState();
     }
 
@@ -2709,7 +2654,7 @@
 
       printArea.innerHTML = `
         <div class="print-cover">
-          <p style="font-size:10pt; font-weight:bold; color:#16325B;">PBIN4106 — MORFOLOGI BAHASA INDONESIA</p>
+          <p style="font-size:10pt; font-weight:bold; color:#16325B;">MORFOLOGI BAHASA INDONESIA</p>
           <h1 style="font-size:20pt; color:#0F2544; margin:6px 0;">Modul 1: Pengertian Morfologi &amp; Ruang Lingkupnya</h1>
           <p style="font-size:10pt; color:#4A5B73;">Penulis: Drs. Joko Santoso, M.Hum. • Dicetak melalui E-Modul Morfologi</p>
         </div>
@@ -2720,7 +2665,7 @@
     }
 
     /* ========================================================================
-       HALAMAN 3: KUIS INTERAKTIF (TES FORMATIF PBIN4106)
+       HALAMAN 3: KUIS INTERAKTIF
        ======================================================================== */
     function renderQuiz() {
       const container = document.getElementById('quizQuestionsContainer');
