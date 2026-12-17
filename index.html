@@ -729,7 +729,7 @@
     }
 
     /* ==========================================================================
-       5. HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI)
+       5. HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI + TEKS LENGKAP)
        ========================================================================== */
     .module-header-card {
       background: var(--bg-card);
@@ -971,16 +971,39 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .pdf-viewer-frame {
       width: 100%;
-      height: 780px;
+      height: 560px;
       border: 1px solid var(--blue-border);
       border-radius: var(--radius-md);
       background: #525659;
       display: block;
+      margin-bottom: 26px;
+    }
+
+    .reader-body {
+      font-family: var(--font-reading);
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-primary);
+      padding-top: 22px;
+      border-top: 1px solid var(--blue-soft);
+    }
+
+    .reader-body p {
+      margin-bottom: 16px;
+    }
+
+    .reader-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--blue-soft);
+      color: var(--navy-dark);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
     }
 
     .reader-footer-nav {
@@ -1273,7 +1296,7 @@
         padding: 22px 18px;
       }
       .pdf-viewer-frame {
-        height: 540px;
+        height: 420px;
       }
     }
   </style>
@@ -1333,7 +1356,7 @@
     </div>
     <div style="background:var(--blue-soft); padding:12px; border-radius:10px; font-size:0.83rem;">
       <strong>Pengingat Tugas &amp; Tes Formatif</strong>
-      <p style="color:var(--text-secondary); margin-top:4px;">Setelah membaca PDF materi dan berlatih, kirimkan jawaban resmi Anda melalui Google Forms di halaman Kuis &amp; Tugas.</p>
+      <p style="color:var(--text-secondary); margin-top:4px;">Setelah membaca PDF asli &amp; teks materi lalu berlatih, kirimkan jawaban resmi Anda melalui Google Forms di halaman Kuis &amp; Tugas.</p>
     </div>
   </div>
 
@@ -1447,7 +1470,7 @@
               </svg>
             </div>
             <h2 class="menu-card-title">Materi</h2>
-            <p class="menu-card-desc">Modul 1 • KB 1, KB 2, KB 3 &amp; Glosarium (PDF Asli)</p>
+            <p class="menu-card-desc">Modul 1 • KB 1, KB 2, KB 3 &amp; Glosarium (PDF Asli + Teks)</p>
           </div>
           <button class="menu-card-btn" onclick="navigateTo('materi')">Mulai Belajar →</button>
         </div>
@@ -1489,7 +1512,7 @@
             <span>Materi Terakhir Dipelajari</span>
           </div>
           <div class="recent-box">
-            <span class="recent-tag" id="lastReadTag">MODUL 1 • PDF ASLI</span>
+            <span class="recent-tag" id="lastReadTag">MODUL 1 • PDF ASLI &amp; TEKS</span>
             <h3 class="recent-title" id="lastReadTitle">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</h3>
             <p class="recent-meta" id="lastReadMeta">Berkas: pdf/PBIN4106-M1_KB1.pdf • Siap dibaca</p>
             <button class="btn-outline-navy" onclick="continueLastMaterial()">Buka Materi Ini →</button>
@@ -1513,14 +1536,14 @@
       </div>
     </section>
 
-    <!-- HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI) -->
+    <!-- HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI + TEKS LENGKAP) -->
     <section id="view-materi" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row">
           <div>
             <div class="module-kicker">PEMBELAJARAN • MODUL 1</div>
             <h1 class="module-heading">Materi Pembelajaran</h1>
-            <p class="module-sub">Pilih bagian materi di bawah untuk menampilkan dokumen PDF asli langsung di halaman ini.</p>
+            <p class="module-sub">Tersedia tampilan PDF asli lengkap serta teks bacaan di bawahnya untuk setiap bagian modul.</p>
           </div>
           <span class="module-badge-right">Modul 1 / KB 1–KB 3 &amp; Glosarium</span>
         </div>
@@ -1545,7 +1568,7 @@
           </div>
 
           <div class="selector-group">
-            <label>Pilih Bagian PDF Asli</label>
+            <label>Pilih Kegiatan Belajar / Glosarium</label>
             <div class="custom-dropdown" id="chapterDropdown">
               <button type="button" class="dropdown-trigger" id="chapterDropdownBtn" onclick="toggleChapterMenu()">
                 <span id="selectedChapterLabel">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</span>
@@ -1571,7 +1594,7 @@
         <div class="breadcrumb" id="readerBreadcrumb">Beranda / Materi Pembelajaran / Modul 1 / KB 1</div>
         <h2 class="reader-title" id="readerTitle">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</h2>
         <div class="reader-meta">
-          <span>Berkas: <strong id="readerPdfPath">pdf/PBIN4106-M1_KB1.pdf</strong></span>
+          <span>PDF Asli: <strong id="readerPdfPath">pdf/PBIN4106-M1_KB1.pdf</strong></span>
           <span>Bidang: <strong>Morfologi Bahasa Indonesia</strong></span>
           <span id="readerStatusBadge" style="color:var(--success-text); font-weight:700;">✓ Terbaca</span>
         </div>
@@ -1687,7 +1710,14 @@
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / KB 1',
         title: 'Kegiatan Belajar 1: Pengertian dan Ruang Lingkup Morfologi',
         pdfUrl: 'pdf/PBIN4106-M1_KB1.pdf',
-        keywords: 'pengertian ruang lingkup ramlan iskak diagram pohon tata bahasa sintaksis fonologi semantik kb1'
+        keywords: 'pengertian ruang lingkup ramlan iskak diagram pohon tata bahasa sintaksis fonologi semantik kb1',
+        content: `
+          <p><strong>1. Pengertian Morfologi</strong></p>
+          <p>Kata <em>morfologi</em> berasal dari bahasa Yunani, yaitu <em>morphos</em> (bentuk) dan <em>logos</em> (ilmu). Secara harfiah, morfologi berarti ilmu mengenai bentuk. Dalam kajian linguistik, morfologi menyelidiki seluk-beluk struktur kata serta kemungkinan perubahan golongan dan arti kata yang timbul akibat perubahan struktur kata tersebut.</p>
+          <p>Menurut M. Ramlan (1980: 2), morfologi adalah bagian dari ilmu bahasa yang membicarakan atau mempelajari seluk-beluk struktur kata serta pengaruh perubahan-perubahan struktur kata terhadap golongan dan arti kata.</p>
+          <p><strong>2. Ruang Lingkup dan Kedudukan Morfologi</strong></p>
+          <p>Dalam tataran linguistik, morfologi berada di dalam payung tata bahasa (gramatika) bersama sintaksis, serta berkaitan erat dengan fonologi dan semantik. Fonologi mengkaji sistem bunyi bahasa, morfologi mengkaji struktur internal kata, sintaksis mengkaji hubungan antarkata dalam frasa, klausa, dan kalimat, sedangkan semantik mengkaji makna.</p>
+        `
       },
       {
         id: 'kb2',
@@ -1695,7 +1725,13 @@
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / KB 2',
         title: 'Kegiatan Belajar 2: Satuan Lingual Kajian Morfologi dan Cabang Linguistik yang Lain',
         pdfUrl: 'pdf/PBIN4106-M1_KB2.pdf',
-        keywords: 'satuan lingual gramatik fonem morfem kata frase klausa kalimat morfofonemik morfosintaksis kb2'
+        keywords: 'satuan lingual gramatik fonem morfem kata frase klausa kalimat morfofonemik morfosintaksis kb2',
+        content: `
+          <p><strong>1. Satuan Lingual Objek Kajian Morfologi</strong></p>
+          <p>Satuan lingual yang dikaji dalam morfologi berada pada tataran gramatik, mulai dari satuan gramatik terkecil yang bermakna yaitu <strong>morfem</strong> hingga satuan gramatik terbesar dalam morfologi yaitu <strong>kata</strong>. Satuan di atas kata seperti frasa, klausa, dan kalimat menjadi wilayah kajian sintaksis.</p>
+          <p><strong>2. Hubungan dengan Cabang Linguistik Lain</strong></p>
+          <p>Pertemuan antara kajian morfologi dan fonologi melahirkan kajian <strong>morfofonemik</strong> (atau morfofonologi), yang membahas perubahan bunyi/fonem ketika morfem-morfem saling bertemu. Selain itu, keterkaitan bentuk kata dengan fungsi sintaksis dan makna dibahas pula dalam <strong>morfosintaksis</strong> dan <strong>semantik</strong>.</p>
+        `
       },
       {
         id: 'kb3',
@@ -1703,7 +1739,14 @@
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / KB 3',
         title: 'Kegiatan Belajar 3: Pengertian Morf, Morfem, Alomorf, dan Kata',
         pdfUrl: 'pdf/PBIN4106-M1_KB3.pdf',
-        keywords: 'morf morfem alomorf kata klitik proklitik enklitik proleksem partikel kb3'
+        keywords: 'morf morfem alomorf kata klitik proklitik enklitik proleksem partikel kb3',
+        content: `
+          <p><strong>1. Morf, Morfem, dan Alomorf</strong></p>
+          <p><strong>Morfem</strong> adalah satuan gramatik terkecil yang memiliki makna. Wujud konkret atau realisasi morfem yang muncul dalam tuturan disebut <strong>morf</strong>. Apabila suatu morfem memiliki beberapa varian bentuk yang kemunculannya diatur oleh lingkungan fonologis atau gramatikal tertentu, varian-varian tersebut disebut <strong>alomorf</strong>.</p>
+          <p>Sebagai contoh, morfem <code>{ber-}</code> memiliki alomorf <code>ber-</code> (pada <em>berjalan</em>), <code>be-</code> (pada <em>bekerja</em>), dan <code>bel-</code> (pada <em>belajar</em>).</p>
+          <p><strong>2. Kata, Klitik, dan Proleksem</strong></p>
+          <p><strong>Kata</strong> adalah satuan gramatik bebas terkecil yang dapat berdiri sendiri sebagai tuturan yang bermakna. Dalam analisis morfologi juga dikenal bentuk-bentuk seperti <strong>klitik</strong> (proklitik dan enklitik), <strong>proleksem</strong>, dan <strong>partikel</strong>.</p>
+        `
       },
       {
         id: 'glosarium',
@@ -1711,7 +1754,14 @@
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / Glosarium',
         title: 'Glosarium Modul 1',
         pdfUrl: 'pdf/PBIN4106-M1_Glosarium.pdf',
-        keywords: 'glosarium istilah linguistik morfologi fonologi sintaksis semantik'
+        keywords: 'glosarium istilah linguistik morfologi fonologi sintaksis semantik',
+        content: `
+          <p><strong>Glosarium Istilah Utama Modul 1</strong></p>
+          <p><strong>Afiks:</strong> Bentuk terikat yang ditambahkan pada bentuk dasar untuk membentuk kata baru atau mengubah fungsi/makna gramatikal.</p>
+          <p><strong>Alomorf:</strong> Anggota atau varian dari satu morfem yang sama akibat pengaruh lingkungan bunyi atau konteks tertentu.</p>
+          <p><strong>Morf:</strong> Anggota morfem yang belum ditentukan statusnya; wujud konkret suatu morfem.</p>
+          <p><strong>Morfem:</strong> Satuan gramatik terkecil yang bermakna.</p>
+        `
       }
     ];
 
@@ -1817,7 +1867,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'emodul_morfologi_pdf_v1';
+    const STORAGE_KEY = 'emodul_morfologi_pdf_teks_v1';
 
     const defaultState = {
       user: null,
@@ -1832,8 +1882,8 @@
       announcements: [
         {
           date: '17 Desember 2026',
-          title: 'Materi PDF Asli Modul 1 Tersedia',
-          body: 'Berkas PDF asli KB 1, KB 2, KB 3, dan Glosarium sudah terhubung pada halaman Materi Pembelajaran. Gunakan juga ZEP Quiz dan Google Forms untuk latihan & pengumpulan.'
+          title: 'Materi PDF Asli & Teks Lengkap Modul 1 Tersedia',
+          body: 'Setiap bagian di halaman Materi Pembelajaran kini menampilkan PDF asli beserta teks bacaan di bawahnya. Gunakan juga ZEP Quiz dan Google Forms untuk latihan & pengumpulan.'
         },
         {
           date: '16 Desember 2026',
@@ -2022,15 +2072,16 @@
 
       const matches = [];
       MODULE_DATA.forEach((chap, idx) => {
+        const plainText = chap.content.replace(/<[^>]+>/g, ' ');
         if (
           chap.shortTitle.toLowerCase().includes(query) ||
           chap.keywords.toLowerCase().includes(query) ||
-          chap.pdfUrl.toLowerCase().includes(query)
+          plainText.toLowerCase().includes(query)
         ) {
           matches.push({
-            tag: 'PDF Modul 1',
+            tag: 'Materi & PDF Asli',
             title: chap.shortTitle,
-            snippet: `Buka berkas ${chap.pdfUrl}`,
+            snippet: `${chap.pdfUrl} — ${plainText.trim().slice(0, 75)}...`,
             action: () => {
               appState.currentChapterIndex = idx;
               navigateTo('materi');
@@ -2176,7 +2227,7 @@
     }
 
     /* ========================================================================
-       HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI) & DROPDOWN BAB
+       HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI + TEKS LENGKAP)
        ======================================================================== */
     function toggleChapterMenu() {
       const menu = document.getElementById('chapterDropdownMenu');
@@ -2195,7 +2246,7 @@
         item =>
           item.shortTitle.toLowerCase().includes(q) ||
           item.keywords.toLowerCase().includes(q) ||
-          item.pdfUrl.toLowerCase().includes(q)
+          item.content.toLowerCase().includes(q)
       );
 
       list.innerHTML = filtered
@@ -2236,21 +2287,26 @@
         <div class="pdf-toolbar">
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="${chap.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-pdf-navy">
-              Buka PDF Asli di Tab Baru ↗
+              Buka PDF Asli Lengkap di Tab Baru ↗
             </a>
             <a href="${chap.pdfUrl}" download class="btn-outline-navy">
-              Unduh PDF
+              Unduh PDF Asli
             </a>
           </div>
           <span style="font-size:0.8rem; color:var(--text-secondary);">
-            Sumber berkas asli: <code>${chap.pdfUrl}</code>
+            Berkas PDF asli: <code>${chap.pdfUrl}</code>
           </span>
         </div>
+
         <iframe
           src="${chap.pdfUrl}#view=FitH"
           class="pdf-viewer-frame"
           title="${chap.title}"
         ></iframe>
+
+        <div class="reader-body">
+          ${chap.content}
+        </div>
       `;
 
       const readCount = appState.readChapters.length;
