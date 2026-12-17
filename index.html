@@ -9,9 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       1. VARIABEL TEMA & DASAR (PALET BIRU NAVY & TIPOGRAFI)
-       ========================================================================== */
     :root {
       --navy-dark: #0F2544;
       --navy-primary: #16325B;
@@ -39,7 +36,7 @@
       --font-reading: 'Merriweather', Georgia, serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -57,9 +54,6 @@
       font-family: var(--font-ui);
     }
 
-    /* ==========================================================================
-       2. TOP NAVBAR (TETAP DI SEMUA HALAMAN)
-       ========================================================================== */
     .navbar {
       position: sticky;
       top: 0;
@@ -302,9 +296,6 @@
       display: block;
     }
 
-    /* ==========================================================================
-       MODAL LOGIN MAHASISWA (WAJIB SEBELUM AKSES WEB)
-       ========================================================================== */
     body.locked {
       overflow: hidden;
     }
@@ -375,9 +366,6 @@
       background: #FFFFFF;
     }
 
-    /* ==========================================================================
-       3. KONTAINER UTAMA & TAB NAVIGASI CEPAT
-       ========================================================================== */
     .main-container {
       max-width: 1200px;
       margin: 0 auto;
@@ -428,9 +416,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==========================================================================
-       4. HALAMAN 1: DASBOR UTAMA
-       ========================================================================== */
     .hero-banner {
       background: linear-gradient(135deg, #0F2544 0%, #16325B 55%, #234982 100%);
       border-radius: var(--radius-lg);
@@ -728,9 +713,6 @@
       color: var(--text-secondary);
     }
 
-    /* ==========================================================================
-       5. HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI + TEKS LENGKAP)
-       ========================================================================== */
     .module-header-card {
       background: var(--bg-card);
       border: 1px solid var(--blue-border);
@@ -797,6 +779,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
+      margin-bottom: 20px;
     }
 
     .selector-group label {
@@ -911,6 +894,15 @@
       font-weight: 800;
     }
 
+    .download-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--blue-soft);
+    }
+
     .btn-pdf-navy {
       background: var(--navy-dark);
       color: #FFFFFF;
@@ -931,11 +923,17 @@
       background: var(--navy-hover);
     }
 
+    .download-caption {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
     .reader-card {
       background: var(--bg-card);
       border: 1px solid var(--blue-border);
       border-radius: var(--radius-lg);
-      padding: 32px 36px;
+      padding: 36px 40px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -947,7 +945,7 @@
     }
 
     .reader-title {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--navy-dark);
       line-height: 1.3;
@@ -960,7 +958,7 @@
       gap: 16px;
       font-size: 0.82rem;
       color: var(--text-secondary);
-      padding-bottom: 18px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--blue-soft);
       margin-bottom: 20px;
     }
@@ -981,29 +979,173 @@
       border-radius: var(--radius-md);
       background: #525659;
       display: block;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
-    .reader-body {
+    .reading-prose {
       font-family: var(--font-reading);
-      font-size: 1rem;
+      font-size: 1.02rem;
       line-height: 1.9;
-      color: var(--text-primary);
+      color: #1E293B;
       padding-top: 22px;
       border-top: 1px solid var(--blue-soft);
     }
 
-    .reader-body p {
+    .reading-prose h3 {
+      font-family: var(--font-ui);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin: 28px 0 12px;
+    }
+
+    .reading-prose h3:first-child {
+      margin-top: 0;
+    }
+
+    .reading-prose p {
       margin-bottom: 16px;
     }
 
-    .reader-body code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .reading-prose ul, .reading-prose ol {
+      margin: 0 0 18px 24px;
+    }
+
+    .reading-prose li {
+      margin-bottom: 8px;
+    }
+
+    .dialogue-box {
+      background: var(--bg-main);
+      border-left: 4px solid var(--navy-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 22px;
+      margin: 20px 0;
+      font-family: var(--font-reading);
+    }
+
+    .dialogue-line {
+      margin-bottom: 10px;
+    }
+
+    .dialogue-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .speaker {
+      font-family: var(--font-ui);
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .concept-callout {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin: 22px 0;
+    }
+
+    .concept-callout-title {
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tree-diagram {
+      background: #F9FBFD;
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 24px 0;
+      font-family: var(--font-ui);
+      overflow-x: auto;
+    }
+
+    .tree-root {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .tree-node {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .tree-node.sub {
+      background: var(--blue-accent);
+      color: var(--navy-dark);
+      border: 1.5px solid var(--navy-primary);
+    }
+
+    .tree-node.leaf {
+      background: #FFFFFF;
+      color: var(--navy-dark);
+      border: 1.5px solid var(--blue-border);
+      font-size: 0.85rem;
+    }
+
+    .tree-branches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      text-align: center;
+      border-top: 2px solid var(--navy-primary);
+      padding-top: 18px;
+    }
+
+    .tree-sub-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--navy-primary);
+    }
+
+    .ling-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+    }
+
+    .ling-table th {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    .ling-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--blue-border);
+      vertical-align: top;
+    }
+
+    .ling-table tr:nth-child(even) td {
+      background: var(--bg-main);
+    }
+
+    .code-tag {
+      font-family: 'Courier New', monospace;
       background: var(--blue-soft);
       color: var(--navy-dark);
       padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.88em;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.92em;
     }
 
     .reader-footer-nav {
@@ -1011,8 +1153,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      margin-top: 28px;
-      padding-top: 22px;
+      margin-top: 36px;
+      padding-top: 24px;
       border-top: 1px solid var(--blue-border);
     }
 
@@ -1050,9 +1192,6 @@
       cursor: not-allowed;
     }
 
-    /* ==========================================================================
-       6. HALAMAN 3: KUIS INTERAKTIF & GAME ZEP QUIZ
-       ========================================================================== */
     .zep-quiz-banner {
       background: linear-gradient(135deg, #0F2544 0%, #16325B 60%, #1E4276 100%);
       color: #FFFFFF;
@@ -1190,9 +1329,6 @@
       gap: 20px;
     }
 
-    /* ==========================================================================
-       7. HALAMAN 4: TUGAS ANALISIS MORFOLOGI
-       ========================================================================== */
     .gform-banner {
       background: var(--blue-soft);
       border: 1.5px solid var(--navy-primary);
@@ -1259,20 +1395,40 @@
       border-color: var(--navy-primary);
     }
 
-    /* ==========================================================================
-       8. RESPONSIF (TABLET & HP)
-       ========================================================================== */
+    #print-container {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #000000;
+      }
+      .navbar, .main-container, .nav-popover, .modal-backdrop {
+        display: none !important;
+      }
+      #print-container {
+        display: block !important;
+        padding: 12mm 15mm;
+        font-family: var(--font-reading);
+        font-size: 11pt;
+        line-height: 1.65;
+      }
+      .print-cover {
+        border-bottom: 2px solid #0F2544;
+        padding-bottom: 14px;
+        margin-bottom: 24px;
+      }
+      .print-chapter {
+        page-break-after: always;
+      }
+      .print-chapter:last-child {
+        page-break-after: auto;
+      }
+    }
+
     @media (max-width: 920px) {
-      .hero-banner {
-        grid-template-columns: 1fr;
-      }
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
-      .bottom-grid {
-        grid-template-columns: 1fr;
-      }
-      .selector-grid {
+      .hero-banner, .menu-grid, .bottom-grid, .selector-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1289,23 +1445,23 @@
       .profile-info {
         display: none;
       }
-      .profile-pill:not(.logged-out) {
+      .profile-pill {
         padding: 4px;
       }
       .reader-card {
-        padding: 22px 18px;
+        padding: 24px 20px;
       }
       .pdf-viewer-frame {
         height: 420px;
+      }
+      .tree-branches {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       TOP NAVBAR (TETAP DI SEMUA HALAMAN)
-       ======================================================================== -->
   <header class="navbar">
     <div class="navbar-inner">
       <a class="brand-link" onclick="navigateTo('dashboard')" title="Kembali ke Dasbor Utama">
@@ -1329,7 +1485,7 @@
       </div>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="notifBtn" onclick="togglePopover('notifPopover')" title="Notifikasi">
+        <button type="button" class="icon-btn" id="notifBtn" onclick="togglePopover('notifPopover')" title="Notifikasi">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -1337,7 +1493,7 @@
           <span class="notif-badge" id="notifCount">1</span>
         </button>
 
-        <button class="icon-btn" id="chatBtn" onclick="togglePopover('chatPopover')" title="Diskusi Kelas">
+        <button type="button" class="icon-btn" id="chatBtn" onclick="togglePopover('chatPopover')" title="Diskusi Kelas">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
@@ -1348,28 +1504,25 @@
     </div>
   </header>
 
-  <!-- Popover Notifikasi -->
   <div id="notifPopover" class="nav-popover">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:0.9rem; color:var(--navy-dark);">Notifikasi Terbaru</strong>
-      <button onclick="markNotifRead()" style="background:none; border:none; color:var(--navy-primary); font-size:0.76rem; font-weight:700; cursor:pointer;">Tandai dibaca</button>
+      <button type="button" onclick="markNotifRead()" style="background:none; border:none; color:var(--navy-primary); font-size:0.76rem; font-weight:700; cursor:pointer;">Tandai dibaca</button>
     </div>
     <div style="background:var(--blue-soft); padding:12px; border-radius:10px; font-size:0.83rem;">
       <strong>Pengingat Tugas &amp; Tes Formatif</strong>
-      <p style="color:var(--text-secondary); margin-top:4px;">Setelah membaca PDF asli &amp; teks materi lalu berlatih, kirimkan jawaban resmi Anda melalui Google Forms di halaman Kuis &amp; Tugas.</p>
+      <p style="color:var(--text-secondary); margin-top:4px;">Setelah berlatih di modul, kirimkan jawaban resmi Anda melalui Google Forms yang tersedia di halaman Kuis &amp; Tugas.</p>
     </div>
   </div>
 
-  <!-- Popover Pesan / Diskusi -->
   <div id="chatPopover" class="nav-popover">
     <strong style="font-size:0.9rem; color:var(--navy-dark); display:block; margin-bottom:8px;">Forum Tanya Jawab Morfologi</strong>
     <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">Punya pertanyaan seputar perbedaan morf, morfem, dan alomorf? Tulis catatan cepat untuk sesi diskusi.</p>
     <textarea id="quickNoteInput" placeholder="Tulis pertanyaan singkat..." style="width:100%; height:70px; padding:10px; border-radius:8px; border:1px solid var(--blue-border); font-size:0.82rem;"></textarea>
-    <button onclick="sendQuickNote()" style="margin-top:8px; width:100%; padding:8px; border:none; border-radius:8px; background:var(--navy-dark); color:#fff; font-weight:700; font-size:0.82rem; cursor:pointer;">Simpan Catatan</button>
+    <button type="button" onclick="sendQuickNote()" style="margin-top:8px; width:100%; padding:8px; border:none; border-radius:8px; background:var(--navy-dark); color:#fff; font-weight:700; font-size:0.82rem; cursor:pointer;">Simpan Catatan</button>
     <p id="quickNoteFeedback" style="font-size:0.76rem; color:var(--success-text); margin-top:6px; display:none;">Catatan pertanyaan tersimpan!</p>
   </div>
 
-  <!-- Layar Login Wajib Sebelum Mengakses Web -->
   <div id="loginModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="text-align:center; margin-bottom:18px;">
@@ -1405,18 +1558,14 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       KONTAINER UTAMA SPA (4 HALAMAN)
-       ======================================================================== -->
   <main class="main-container">
     <nav class="subnav-pills" aria-label="Navigasi Halaman">
-      <button class="subnav-pill active" data-nav="dashboard" onclick="navigateTo('dashboard')">Dasbor Utama</button>
-      <button class="subnav-pill" data-nav="materi" onclick="navigateTo('materi')">Materi Pembelajaran</button>
-      <button class="subnav-pill" data-nav="kuis" onclick="navigateTo('kuis')">Kuis Interaktif</button>
-      <button class="subnav-pill" data-nav="tugas" onclick="navigateTo('tugas')">Tugas</button>
+      <button type="button" class="subnav-pill active" data-nav="dashboard" onclick="navigateTo('dashboard')">Dasbor Utama</button>
+      <button type="button" class="subnav-pill" data-nav="materi" onclick="navigateTo('materi')">Materi Pembelajaran</button>
+      <button type="button" class="subnav-pill" data-nav="kuis" onclick="navigateTo('kuis')">Kuis Interaktif</button>
+      <button type="button" class="subnav-pill" data-nav="tugas" onclick="navigateTo('tugas')">Tugas</button>
     </nav>
 
-    <!-- HALAMAN 1: DASBOR UTAMA -->
     <section id="view-dashboard" class="view-section active">
       <div class="hero-banner">
         <div>
@@ -1424,8 +1573,7 @@
           <h1 class="hero-title" id="heroGreetingTitle">Selamat Datang, Mahasiswa!</h1>
           <p class="hero-subtitle">Media Pembelajaran Inovatif Bahasa Indonesia • Siap belajar hari ini?</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="hero-quick-btn" onclick="continueLastMaterial()">Lanjutkan Belajar →</button>
-            <button id="heroLoginPromptBtn" class="hero-quick-btn" style="background:rgba(255,255,255,0.16); color:#FFFFFF; display:none;" onclick="openLoginModal()">Masuk / Isi Nama</button>
+            <button type="button" class="hero-quick-btn" onclick="continueLastMaterial()">Lanjutkan Belajar →</button>
           </div>
         </div>
 
@@ -1439,7 +1587,7 @@
               <div class="progress-fill" id="dashProgressBar" style="width: 0%;"></div>
             </div>
             <div class="progress-meta-pills">
-              <span class="meta-chip">3 Kegiatan Belajar &amp; Glosarium</span>
+              <span class="meta-chip">3 Kegiatan Belajar</span>
               <span class="meta-chip deadline" id="dashTaskDeadline">Tugas Terdekat: 2 Hari Lagi</span>
             </div>
           </div>
@@ -1470,9 +1618,9 @@
               </svg>
             </div>
             <h2 class="menu-card-title">Materi</h2>
-            <p class="menu-card-desc">Modul 1 • KB 1, KB 2, KB 3 &amp; Glosarium (PDF Asli + Teks)</p>
+            <p class="menu-card-desc">Modul 1 • 3 Kegiatan Belajar (PDF Asli + Teks)</p>
           </div>
-          <button class="menu-card-btn" onclick="navigateTo('materi')">Mulai Belajar →</button>
+          <button type="button" class="menu-card-btn" onclick="navigateTo('materi')">Mulai Belajar →</button>
         </div>
 
         <div class="menu-card">
@@ -1486,7 +1634,7 @@
             <h2 class="menu-card-title">Kuis Interaktif</h2>
             <p class="menu-card-desc" id="dashQuizStatus">Uji pemahamanmu</p>
           </div>
-          <button class="menu-card-btn" onclick="navigateTo('kuis')">Ikuti Kuis →</button>
+          <button type="button" class="menu-card-btn" onclick="navigateTo('kuis')">Ikuti Kuis →</button>
         </div>
 
         <div class="menu-card">
@@ -1502,7 +1650,7 @@
             <h2 class="menu-card-title">Tugas</h2>
             <p class="menu-card-desc" id="dashTaskStatus">Lihat dan kumpulkan tugas</p>
           </div>
-          <button class="menu-card-btn" onclick="navigateTo('tugas')">Lihat Tugas →</button>
+          <button type="button" class="menu-card-btn" onclick="navigateTo('tugas')">Lihat Tugas →</button>
         </div>
       </div>
 
@@ -1512,23 +1660,23 @@
             <span>Materi Terakhir Dipelajari</span>
           </div>
           <div class="recent-box">
-            <span class="recent-tag" id="lastReadTag">MODUL 1 • PDF ASLI &amp; TEKS</span>
+            <span class="recent-tag">MODUL 1 • MORFOLOGI</span>
             <h3 class="recent-title" id="lastReadTitle">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</h3>
-            <p class="recent-meta" id="lastReadMeta">Berkas: pdf/PBIN4106-M1_KB1.pdf • Siap dibaca</p>
-            <button class="btn-outline-navy" onclick="continueLastMaterial()">Buka Materi Ini →</button>
+            <p class="recent-meta" id="lastReadMeta">Penulis: Drs. Joko Santoso, M.Hum. • Siap dibaca</p>
+            <button type="button" class="btn-outline-navy" onclick="continueLastMaterial()">Buka Materi Ini →</button>
           </div>
         </div>
 
         <div class="info-panel">
           <div class="section-heading">
             <span>Pengumuman Terbaru</span>
-            <button onclick="toggleTeacherEdit()" style="background:none; border:none; font-size:0.76rem; font-weight:700; color:var(--navy-primary); cursor:pointer;">+ Mode Pengajar</button>
+            <button type="button" onclick="toggleTeacherEdit()" style="background:none; border:none; font-size:0.76rem; font-weight:700; color:var(--navy-primary); cursor:pointer;">+ Mode Pengajar</button>
           </div>
 
           <div id="teacherEditorBox" style="display:none; background:var(--blue-soft); padding:12px; border-radius:12px; margin-bottom:12px;">
             <input type="text" id="newAnnTitle" placeholder="Judul pengumuman baru..." style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--blue-border); margin-bottom:6px; font-size:0.82rem;" />
             <textarea id="newAnnBody" placeholder="Isi pengumuman untuk mahasiswa..." style="width:100%; height:60px; padding:8px; border-radius:8px; border:1px solid var(--blue-border); margin-bottom:6px; font-size:0.82rem;"></textarea>
-            <button onclick="addAnnouncement()" style="padding:6px 14px; border:none; border-radius:8px; background:var(--navy-dark); color:#fff; font-weight:700; font-size:0.8rem; cursor:pointer;">Simpan Pengumuman</button>
+            <button type="button" onclick="addAnnouncement()" style="padding:6px 14px; border:none; border-radius:8px; background:var(--navy-dark); color:#fff; font-weight:700; font-size:0.8rem; cursor:pointer;">Simpan Pengumuman</button>
           </div>
 
           <div class="announcement-list" id="announcementList"></div>
@@ -1536,22 +1684,21 @@
       </div>
     </section>
 
-    <!-- HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI + TEKS LENGKAP) -->
     <section id="view-materi" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row">
           <div>
             <div class="module-kicker">PEMBELAJARAN • MODUL 1</div>
             <h1 class="module-heading">Materi Pembelajaran</h1>
-            <p class="module-sub">Tersedia tampilan PDF asli lengkap serta teks bacaan di bawahnya untuk setiap bagian modul.</p>
+            <p class="module-sub">Pilih bab, buka materi PDF asli lengkap beserta teks bacaan di bawahnya, dan lanjutkan pembelajaran secara berurutan.</p>
           </div>
-          <span class="module-badge-right">Modul 1 / KB 1–KB 3 &amp; Glosarium</span>
+          <span class="module-badge-right">Modul 1 / 3 Kegiatan Belajar</span>
         </div>
 
         <div class="reading-tracker-wrap">
           <div class="reading-tracker-meta">
             <span>Pelacak Progres Bacaan Modul 1</span>
-            <span id="materiProgressLabel">0 dari 4 Bagian Selesai (0%)</span>
+            <span id="materiProgressLabel">0 dari 4 Sub-bab Selesai (0%)</span>
           </div>
           <div class="progress-track" style="margin-bottom:0;">
             <div class="progress-fill" id="materiProgressBar" style="width:0%;"></div>
@@ -1568,7 +1715,7 @@
           </div>
 
           <div class="selector-group">
-            <label>Pilih Kegiatan Belajar / Glosarium</label>
+            <label>Isi Bab</label>
             <div class="custom-dropdown" id="chapterDropdown">
               <button type="button" class="dropdown-trigger" id="chapterDropdownBtn" onclick="toggleChapterMenu()">
                 <span id="selectedChapterLabel">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</span>
@@ -1580,7 +1727,7 @@
                   type="text"
                   class="dropdown-search"
                   id="chapterSearchInput"
-                  placeholder="Cari bagian materi..."
+                  placeholder="Cari materi..."
                   oninput="filterChapterOptions(this.value)"
                 />
                 <div id="chapterOptionsList"></div>
@@ -1588,18 +1735,31 @@
             </div>
           </div>
         </div>
+
+        <div class="download-bar">
+          <button type="button" class="btn-pdf-navy" onclick="printFullModulePDF()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Unduh Modul Ini (PDF, A4)
+          </button>
+          <span class="download-caption">Berisi seluruh sub-bab Modul 1 — Drs. Joko Santoso, M.Hum.</span>
+        </div>
       </div>
 
       <article class="reader-card">
         <div class="breadcrumb" id="readerBreadcrumb">Beranda / Materi Pembelajaran / Modul 1 / KB 1</div>
         <h2 class="reader-title" id="readerTitle">A. KB 1: Pengertian dan Ruang Lingkup Morfologi</h2>
         <div class="reader-meta">
+          <span>Penulis: <strong>Drs. Joko Santoso, M.Hum.</strong></span>
           <span>PDF Asli: <strong id="readerPdfPath">pdf/PBIN4106-M1_KB1.pdf</strong></span>
-          <span>Bidang: <strong>Morfologi Bahasa Indonesia</strong></span>
-          <span id="readerStatusBadge" style="color:var(--success-text); font-weight:700;">✓ Terbaca</span>
+          <span>Mata Kuliah: <strong>Morfologi Bahasa Indonesia</strong></span>
+          <span style="color:var(--success-text); font-weight:700;">✓ Terbaca</span>
         </div>
 
-        <div id="readerContent"></div>
+        <div id="readerMediaAndProse"></div>
 
         <div class="reader-footer-nav">
           <button type="button" class="nav-step-btn prev" id="btnPrevChapter" onclick="stepChapter(-1)">← Sebelumnya</button>
@@ -1608,7 +1768,6 @@
       </article>
     </section>
 
-    <!-- HALAMAN 3: KUIS INTERAKTIF -->
     <section id="view-kuis" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row" style="margin-bottom:0;">
@@ -1621,7 +1780,6 @@
         </div>
       </div>
 
-      <!-- Game Interaktif ZEP Quiz -->
       <div class="zep-quiz-banner">
         <div class="zep-quiz-top">
           <div>
@@ -1675,7 +1833,6 @@
       </div>
     </section>
 
-    <!-- HALAMAN 4: TUGAS ANALISIS MORFOLOGI -->
     <section id="view-tugas" class="view-section">
       <div class="module-header-card">
         <div class="module-top-row" style="margin-bottom:0;">
@@ -1700,8 +1857,11 @@
     </section>
   </main>
 
+  <div id="print-container"></div>
+
   <script>
     const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe2Be3BJKPKVchVINdwy-bpaPqpKh4dNJoCRD7CQPeq5-wVGA/viewform';
+    const STORAGE_KEY = 'emodul_morfologi_v5_clean';
 
     const MODULE_DATA = [
       {
@@ -1710,27 +1870,148 @@
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / KB 1',
         title: 'Kegiatan Belajar 1: Pengertian dan Ruang Lingkup Morfologi',
         pdfUrl: 'pdf/PBIN4106-M1_KB1.pdf',
-        keywords: 'pengertian ruang lingkup ramlan iskak diagram pohon tata bahasa sintaksis fonologi semantik kb1',
+        keywords: 'pengertian ruang lingkup ramlan iskak diagram pohon tata bahasa sintaksis fonologi semantik',
         content: `
-          <p><strong>1. Pengertian Morfologi</strong></p>
-          <p>Kata <em>morfologi</em> berasal dari bahasa Yunani, yaitu <em>morphos</em> (bentuk) dan <em>logos</em> (ilmu). Secara harfiah, morfologi berarti ilmu mengenai bentuk. Dalam kajian linguistik, morfologi menyelidiki seluk-beluk struktur kata serta kemungkinan perubahan golongan dan arti kata yang timbul akibat perubahan struktur kata tersebut.</p>
-          <p>Menurut M. Ramlan (1980: 2), morfologi adalah bagian dari ilmu bahasa yang membicarakan atau mempelajari seluk-beluk struktur kata serta pengaruh perubahan-perubahan struktur kata terhadap golongan dan arti kata.</p>
-          <p><strong>2. Ruang Lingkup dan Kedudukan Morfologi</strong></p>
-          <p>Dalam tataran linguistik, morfologi berada di dalam payung tata bahasa (gramatika) bersama sintaksis, serta berkaitan erat dengan fonologi dan semantik. Fonologi mengkaji sistem bunyi bahasa, morfologi mengkaji struktur internal kata, sintaksis mengkaji hubungan antarkata dalam frasa, klausa, dan kalimat, sedangkan semantik mengkaji makna.</p>
+          <h3>1. Pendahuluan</h3>
+          <p>Dalam kehidupan sehari-hari, penutur bahasa Indonesia sering membentuk dan menggunakan berbagai variasi kata tanpa menyadari proses gramatikal di baliknya. Perhatikan percakapan singkat antara Pak Iskak dan Bu Iskak berikut ini:</p>
+
+          <div class="dialogue-box">
+            <div class="dialogue-line"><span class="speaker">Pak Iskak:</span> "Bu, kopi saya sudah dibuatkan?"</div>
+            <div class="dialogue-line"><span class="speaker">Bu Iskak:</span> "Sudah, Pak. Tadi pagi Ibu buatkan sekalian dengan roti bakar."</div>
+            <div class="dialogue-line"><span class="speaker">Pak Iskak:</span> "Terima kasih, Bu. Nanti siang Bapak mau membelikan adik buku tulis baru."</div>
+            <div class="dialogue-line"><span class="speaker">Bu Iskak:</span> "Baik, Pak. Sekalian belikan juga pensil warna, ya."</div>
+          </div>
+
+          <p>Cermatilah kata-kata bercetak miring dalam konteks tersebut seperti <em>dibuatkan</em>, <em>buatkan</em>, <em>membelikan</em>, dan <em>belikan</em>. Keempat bentuk tersebut mengalami perubahan bentuk akibat penambahan unsur tertentu pada bentuk dasarnya (<em>buat</em> dan <em>beli</em>). Perubahan bentuk kata tersebut sekaligus memengaruhi golongan kata serta makna gramatikalnya.</p>
+
+          <h3>2. Pengertian Morfologi</h3>
+          <p>Secara etimologis, istilah <strong>morfologi</strong> berasal dari bahasa Yunani <em>morphe</em> yang berarti 'bentuk' dan <em>logos</em> yang berarti 'ilmu'. Dalam kajian linguistik, para ahli merumuskan definisi morfologi secara sistematis:</p>
+
+          <div class="concept-callout">
+            <div class="concept-callout-title">Definisi Morfologi (M. Ramlan)</div>
+            <p style="margin-bottom:0;"><strong>Morfologi</strong> ialah bagian dari ilmu bahasa yang membicarakan atau mempelajari seluk-beluk bentuk kata serta pengaruh perubahan-perubahan bentuk kata terhadap golongan dan arti kata. Dengan kata lain, morfologi mempelajari seluk-beluk bentuk kata serta fungsi perubahan bentuk kata itu, baik fungsi gramatik maupun fungsi semantik.</p>
+          </div>
+
+          <h3>3. Tujuan Khusus Pembelajaran Modul 1</h3>
+          <p>Setelah mempelajari Modul 1 ini, mahasiswa diharapkan mampu:</p>
+          <ol>
+            <li>Menjelaskan pengertian morfologi dan kedudukannya dalam cabang-cabang ilmu linguistik.</li>
+            <li>Mengidentifikasi satuan-satuan lingual yang menjadi objek kajian morfologi dan membedakannya dari kajian sintaksis maupun semantik.</li>
+            <li>Membedakan secara tepat konsep <strong>morf</strong>, <strong>morfem</strong>, <strong>alomorf</strong>, dan <strong>kata</strong> dalam bahasa Indonesia.</li>
+          </ol>
+
+          <h3>4. Kedudukan Morfologi dalam Linguistik</h3>
+          <p>Ilmu bahasa (linguistik) dibagi menjadi beberapa tataran analisis berdasarkan objek kajiannya, yakni fonologi, tata bahasa (gramatika), dan semantik. Morfologi bersama-sama dengan sintaksis membentuk bidang <strong>tata bahasa</strong>.</p>
+
+          <div class="tree-diagram">
+            <div class="tree-root">
+              <span class="tree-node">LINGUISTIK (ILMU BAHASA)</span>
+            </div>
+            <div class="tree-branches">
+              <div>
+                <span class="tree-node sub">Fonologi</span>
+                <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:8px;">Mengkaji bunyi bahasa (fonetik &amp; fonemik)</p>
+              </div>
+              <div>
+                <span class="tree-node sub">Tata Bahasa (Gramatika)</span>
+                <div class="tree-sub-branches">
+                  <div>
+                    <span class="tree-node leaf" style="background:var(--navy-dark); color:#fff;">Morfologi</span>
+                    <p style="font-size:0.74rem; color:var(--text-secondary); margin-top:6px;">Struktur internal kata</p>
+                  </div>
+                  <div>
+                    <span class="tree-node leaf">Sintaksis</span>
+                    <p style="font-size:0.74rem; color:var(--text-secondary); margin-top:6px;">Frasa, klausa, kalimat</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span class="tree-node sub">Semantik</span>
+                <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:8px;">Mengkaji makna satuan bahasa</p>
+              </div>
+            </div>
+          </div>
         `
       },
       {
         id: 'kb2',
-        shortTitle: 'B. KB 2: Satuan Lingual Kajian Morfologi dan Cabang Lain',
+        shortTitle: 'B. KB 2: Satuan Lingual Kajian Morfologi',
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / KB 2',
-        title: 'Kegiatan Belajar 2: Satuan Lingual Kajian Morfologi dan Cabang Linguistik yang Lain',
+        title: 'Kegiatan Belajar 2: Satuan Lingual Kajian Morfologi',
         pdfUrl: 'pdf/PBIN4106-M1_KB2.pdf',
-        keywords: 'satuan lingual gramatik fonem morfem kata frase klausa kalimat morfofonemik morfosintaksis kb2',
+        keywords: 'satuan lingual gramatik fonem morfem kata frasa klausa kalimat wacana leksikologi morfofonemik morfosintaksis',
         content: `
-          <p><strong>1. Satuan Lingual Objek Kajian Morfologi</strong></p>
-          <p>Satuan lingual yang dikaji dalam morfologi berada pada tataran gramatik, mulai dari satuan gramatik terkecil yang bermakna yaitu <strong>morfem</strong> hingga satuan gramatik terbesar dalam morfologi yaitu <strong>kata</strong>. Satuan di atas kata seperti frasa, klausa, dan kalimat menjadi wilayah kajian sintaksis.</p>
-          <p><strong>2. Hubungan dengan Cabang Linguistik Lain</strong></p>
-          <p>Pertemuan antara kajian morfologi dan fonologi melahirkan kajian <strong>morfofonemik</strong> (atau morfofonologi), yang membahas perubahan bunyi/fonem ketika morfem-morfem saling bertemu. Selain itu, keterkaitan bentuk kata dengan fungsi sintaksis dan makna dibahas pula dalam <strong>morfosintaksis</strong> dan <strong>semantik</strong>.</p>
+          <h3>1. Hierarki Satuan Lingual</h3>
+          <p>Dalam bahasa Indonesia, satuan-satuan kebahasaan tersusun secara hierarkis mulai dari satuan terkecil yang tidak bermakna hingga satuan terlengkap dalam komunikasi:</p>
+
+          <table class="ling-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Satuan Lingual</th>
+                <th>Sifat &amp; Kedudukan</th>
+                <th>Bidang Kajian Utama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Fonem</strong></td>
+                <td>Satuan bunyi terkecil pembeda makna (belum bermakna)</td>
+                <td>Fonologi</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Morfem</strong></td>
+                <td>Satuan gramatik terkecil yang memiliki makna</td>
+                <td><strong>Morfologi</strong></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Kata</strong></td>
+                <td>Satuan bebas terkecil (satuan terbesar dalam morfologi)</td>
+                <td><strong>Morfologi</strong> &amp; Sintaksis</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Frasa</strong></td>
+                <td>Gabungan dua kata atau lebih yang tidak melampaui batas fungsi</td>
+                <td>Sintaksis</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Klausa</strong></td>
+                <td>Satuan gramatik berpotensi menjadi kalimat (minimal S dan P)</td>
+                <td>Sintaksis</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>Kalimat</strong></td>
+                <td>Satuan bahasa yang diawali dan diakhiri kesenyapan final</td>
+                <td>Sintaksis</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>Wacana</strong></td>
+                <td>Satuan lingual terlengkap dan tertinggi dalam komunikasi</td>
+                <td>Analisis Wacana</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>2. Perbedaan Morfologi dengan Bidang Lain</h3>
+          <ul>
+            <li><strong>Morfologi vs Sintaksis:</strong> Morfologi mengkaji struktur internal kata (dari morfem hingga kata), sedangkan sintaksis mengkaji hubungan antarkata dalam satuan yang lebih besar (frasa, klausa, dan kalimat).</li>
+            <li><strong>Morfologi vs Leksikologi:</strong> Keduanya mempelajari kata. Namun, leksikologi mempelajari makna leksikal kata secara mandiri sebagaimana tercantum dalam kamus, sedangkan morfologi mengkaji seluk-beluk pembentukan kata dan perubahan makna akibat proses gramatikal.</li>
+            <li><strong>Morfologi vs Semantik:</strong> Semantik mengkaji makna secara menyeluruh (leksikal maupun gramatikal), sedangkan morfologi berfokus pada makna gramatikal yang muncul akibat proses morfologis (afiksasi, reduplikasi, pemajemukan).</li>
+          </ul>
+
+          <h3>3. Wilayah Tumpang Tindih (Morfofonemik &amp; Morfosintaksis)</h3>
+          <div class="concept-callout">
+            <div class="concept-callout-title">Interaksi Antarbidang Linguistik</div>
+            <p><strong>Morfofonemik</strong> adalah kajian mengenai perubahan fonem yang terjadi akibat pertemuan morfem dengan morfem lain dalam proses morfologis (contoh: <span class="code-tag">{meN-}</span> + <span class="code-tag">sapu</span> menjadi <em>menyapu</em>, di mana fonem /s/ luluh menjadi /ny/).</p>
+            <p style="margin-bottom:0;"><strong>Morfosintaksis</strong> adalah kajian gabungan antara morfologi dan sintaksis yang menelaah bagaimana bentuk kata memengaruhi atau dipengaruhi oleh fungsi sintaktis dalam kalimat (misalnya perbedaan fungsi prefiks <em>meN-</em> pada kalimat aktif dan <em>di-</em> pada kalimat pasif).</p>
+          </div>
         `
       },
       {
@@ -1739,28 +2020,110 @@
         breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / KB 3',
         title: 'Kegiatan Belajar 3: Pengertian Morf, Morfem, Alomorf, dan Kata',
         pdfUrl: 'pdf/PBIN4106-M1_KB3.pdf',
-        keywords: 'morf morfem alomorf kata klitik proklitik enklitik proleksem partikel kb3',
+        keywords: 'morf morfem alomorf kata bebas terikat klitik proleksem partikel ber meN',
         content: `
-          <p><strong>1. Morf, Morfem, dan Alomorf</strong></p>
-          <p><strong>Morfem</strong> adalah satuan gramatik terkecil yang memiliki makna. Wujud konkret atau realisasi morfem yang muncul dalam tuturan disebut <strong>morf</strong>. Apabila suatu morfem memiliki beberapa varian bentuk yang kemunculannya diatur oleh lingkungan fonologis atau gramatikal tertentu, varian-varian tersebut disebut <strong>alomorf</strong>.</p>
-          <p>Sebagai contoh, morfem <code>{ber-}</code> memiliki alomorf <code>ber-</code> (pada <em>berjalan</em>), <code>be-</code> (pada <em>bekerja</em>), dan <code>bel-</code> (pada <em>belajar</em>).</p>
-          <p><strong>2. Kata, Klitik, dan Proleksem</strong></p>
-          <p><strong>Kata</strong> adalah satuan gramatik bebas terkecil yang dapat berdiri sendiri sebagai tuturan yang bermakna. Dalam analisis morfologi juga dikenal bentuk-bentuk seperti <strong>klitik</strong> (proklitik dan enklitik), <strong>proleksem</strong>, dan <strong>partikel</strong>.</p>
+          <h3>1. Perbedaan Morf, Morfem, dan Alomorf</h3>
+          <p>Dalam analisis morfologi, ketiga istilah ini sering digunakan secara berdampingan dengan konvensi penulisan yang berbeda:</p>
+
+          <ul>
+            <li><strong>Morf <span class="code-tag">/.../</span>:</strong> Wujud konkret atau realisasi fonemis suatu morfem yang belum ditentukan status keanggotaannya dalam morfem tertentu. Contoh: <span class="code-tag">/ber-/</span>, <span class="code-tag">/be-/</span>, <span class="code-tag">/bel-/</span>.</li>
+            <li><strong>Morfem <span class="code-tag">{...}</span>:</strong> Satuan gramatik terkecil yang abstrak, memiliki makna (leksikal atau gramatikal), dan tidak dapat dibagi lagi menjadi satuan bermakna yang lebih kecil. Contoh: morfem <span class="code-tag">{ber-}</span> dan morfem <span class="code-tag">{ajar}</span>.</li>
+            <li><strong>Alomorf:</strong> Anggota atau variasi bentuk dari suatu morfem yang sama, yang kemunculannya ditentukan oleh lingkungan fonologis atau morfologis bentuk dasarnya.</li>
+          </ul>
+
+          <div class="concept-callout">
+            <div class="concept-callout-title">Contoh Analisis Alomorf dalam Bahasa Indonesia</div>
+            <p><strong>a. Alomorf morfem <span class="code-tag">{ber-}</span>:</strong></p>
+            <ul>
+              <li><span class="code-tag">/ber-/</span> muncul pada bentuk dasar umum: <em>berjalan, berlari, bermain</em>.</li>
+              <li><span class="code-tag">/be-/</span> muncul jika bentuk dasar diawali konsonan /r/ atau suku pertamanya berakhir dengan /er/: <em>berenang, bekerja, beternak</em>.</li>
+              <li><span class="code-tag">/bel-/</span> muncul secara khusus pada bentuk dasar <em>ajar</em>: <em>belajar</em>.</li>
+            </ul>
+            <p style="margin-bottom:6px;"><strong>b. Alomorf morfem <span class="code-tag">{me(N)-}</span>:</strong></p>
+            <p style="margin-bottom:0;">Memiliki variasi alomorf <span class="code-tag">/me-/</span> (<em>melatih</em>), <span class="code-tag">/mem-/</span> (<em>membaca</em>), <span class="code-tag">/men-/</span> (<em>mendengar</em>), <span class="code-tag">/meny-/</span> (<em>menyapu</em>), <span class="code-tag">/meng-/</span> (<em>menggambar</em>), dan <span class="code-tag">/menge-/</span> (<em>mengecat</em>).</p>
+          </div>
+
+          <h3>2. Pengertian Kata, Klitik, Proleksem, dan Partikel</h3>
+          <p><strong>Kata</strong> merupakan satuan gramatik bebas yang terkecil. Disebut <em>bebas</em> karena kata dapat berdiri sendiri sebagai tuturan yang wajar tanpa harus terikat pada bentuk lain (misalnya: <em>rumah</em>, <em>pergi</em>, <em>membaca</em>).</p>
+
+          <p>Di samping kata penuh dan afiks, bahasa Indonesia mengenal satuan-satuan perantara berikut:</p>
+          <ul>
+            <li><strong>Klitik:</strong> Bentuk terikat secara fonologis (tidak bertekanan sendiri sehingga menumpang pada kata di dekatnya), tetapi secara gramatikal memiliki fungsi sintaktis seperti kata. Terdiri atas <em>proklitik</em> (di depan, contoh: <strong>ku</strong>ambil, <strong>kau</strong>baca) dan <em>enklitik</em> (di belakang, contoh: buku<strong>ku</strong>, rumah<strong>nya</strong>).</li>
+            <li><strong>Proleksem:</strong> Bentuk terikat yang memiliki makna leksikal, berasal dari unsur serapan atau bahasa klasik yang hanya muncul bersama unsur lain, seperti <em>maha-</em> (mahasiswa, mahakuasa), <em>tuna-</em> (tunanetra), <em>pasca-</em> (pascasarjana), dan <em>antar-</em> (antarbangsa).</li>
+            <li><strong>Partikel:</strong> Unsur gramatikal kecil yang tidak mengalami perubahan bentuk dan berfungsi menegaskan atau menandai hubungan sintaktis, seperti <em>-lah</em>, <em>-kah</em>, <em>-tah</em>, serta kata tugas seperti <em>di</em>, <em>ke</em>, <em>dari</em>, <em>yang</em>.</li>
+          </ul>
         `
       },
       {
-        id: 'glosarium',
-        shortTitle: 'D. Glosarium Modul 1',
-        breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / Glosarium',
-        title: 'Glosarium Modul 1',
+        id: 'rangkuman',
+        shortTitle: 'D. Rangkuman & Glosarium Modul 1',
+        breadcrumb: 'Beranda / Materi Pembelajaran / Modul 1 / Rangkuman & Glosarium',
+        title: 'Rangkuman & Glosarium Modul 1',
         pdfUrl: 'pdf/PBIN4106-M1_Glosarium.pdf',
-        keywords: 'glosarium istilah linguistik morfologi fonologi sintaksis semantik',
+        keywords: 'rangkuman glosarium intisari istilah linguistik afiks morfem bebas terikat',
         content: `
-          <p><strong>Glosarium Istilah Utama Modul 1</strong></p>
-          <p><strong>Afiks:</strong> Bentuk terikat yang ditambahkan pada bentuk dasar untuk membentuk kata baru atau mengubah fungsi/makna gramatikal.</p>
-          <p><strong>Alomorf:</strong> Anggota atau varian dari satu morfem yang sama akibat pengaruh lingkungan bunyi atau konteks tertentu.</p>
-          <p><strong>Morf:</strong> Anggota morfem yang belum ditentukan statusnya; wujud konkret suatu morfem.</p>
-          <p><strong>Morfem:</strong> Satuan gramatik terkecil yang bermakna.</p>
+          <h3>1. Intisari Modul 1</h3>
+          <div class="concept-callout">
+            <div class="concept-callout-title">Poin-Poin Kunci Modul 1</div>
+            <ol style="margin-bottom:0;">
+              <li><strong>Morfologi</strong> adalah cabang linguistik (bagian dari tata bahasa) yang mengkaji seluk-beluk struktur internal kata serta pengaruh perubahan bentuk kata terhadap golongan dan arti kata.</li>
+              <li><strong>Satuan lingual</strong> yang menjadi batas kajian morfologi dimulai dari satuan gramatik terkecil berupa <strong>morfem</strong> hingga satuan bebas terkecil berupa <strong>kata</strong>.</li>
+              <li><strong>Morf</strong> adalah wujud konkret satuan gramatik, <strong>morfem</strong> adalah satuan abstrak terkecil yang bermakna, sedangkan <strong>alomorf</strong> adalah variasi realisasi dari satu morfem yang sama.</li>
+              <li>Selain morfem bebas (kata dasar) dan morfem terikat morfologis (afiks), terdapat pula bentuk perantara seperti <strong>klitik</strong>, <strong>proleksem</strong>, dan <strong>partikel</strong>.</li>
+            </ol>
+          </div>
+
+          <h3>2. Glosarium Istilah Penting</h3>
+          <table class="ling-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">Istilah</th>
+                <th>Pengertian Singkat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Afiks</strong></td>
+                <td>Morfem terikat yang dilekatkan pada bentuk dasar untuk membentuk kata baru (prefiks, infiks, sufiks, konfiks).</td>
+              </tr>
+              <tr>
+                <td><strong>Alomorf</strong></td>
+                <td>Variasi bentuk dari sebuah morfem karena pengaruh lingkungan fonologis atau morfologis (contoh: <em>ber-, be-, bel-</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Bentuk Dasar</strong></td>
+                <td>Satuan bahasa (baik tunggal maupun kompleks) yang menjadi dasar pembentukan kata yang lebih besar.</td>
+              </tr>
+              <tr>
+                <td><strong>Kata</strong></td>
+                <td>Satuan bebas terkecil dalam tataran gramatika yang dapat berdiri sendiri.</td>
+              </tr>
+              <tr>
+                <td><strong>Klitik</strong></td>
+                <td>Bentuk terikat secara fonologis namun berfungsi seperti kata dalam struktur sintaksis (<em>ku-, kau-, -ku, -mu, -nya</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Morf</strong></td>
+                <td>Realisasi fonemis konkret dari sebuah morfem sebelum diidentifikasi keanggotaannya.</td>
+              </tr>
+              <tr>
+                <td><strong>Morfem Bebas</strong></td>
+                <td>Morfem yang dapat berdiri sendiri sebagai kata tanpa bantuan morfem lain (contoh: <em>makan, buku</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Morfem Terikat</strong></td>
+                <td>Morfem yang tidak dapat berdiri sendiri dan selalu melekat pada morfem lain (contoh: <em>meN-, -kan, juang</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Morfofonemik</strong></td>
+                <td>Kajian perubahan bunyi/fonem yang timbul akibat pertemuan antarmorfem.</td>
+              </tr>
+              <tr>
+                <td><strong>Proleksem</strong></td>
+                <td>Unsur terikat bermakna leksikal yang digunakan dalam pembentukan kata majemuk/serapan (contoh: <em>maha-, tuna-, swa-</em>).</td>
+              </tr>
+            </tbody>
+          </table>
         `
       }
     ];
@@ -1770,39 +2133,39 @@
         q: 'Menurut M. Ramlan, objek kajian utama dalam ilmu morfologi adalah...',
         options: [
           'Seluk-beluk bunyi bahasa dan cara pelafalannya oleh alat ucap manusia',
-          'Seluk-beluk struktur kata serta kemungkinan perubahan golongan dan arti kata akibat perubahan struktur kata',
+          'Seluk-beluk bentuk kata serta pengaruh perubahan bentuk kata terhadap golongan dan arti kata',
           'Hubungan antarkata dalam membentuk frasa, klausa, dan kalimat yang efektif',
           'Makna leksikal kata-kata dasar sebagaimana didaftarkan di dalam kamus'
         ],
         answer: 1,
-        explanation: 'Morfologi menyelidiki seluk-beluk struktur kata serta kemungkinan perubahan golongan dan arti kata akibat perubahan struktur kata (Ramlan, 1980:2).'
+        explanation: 'M. Ramlan mendefinisikan morfologi sebagai bagian ilmu bahasa yang mempelajari seluk-beluk bentuk kata serta pengaruh perubahannya terhadap golongan (kelas kata) dan makna gramatikal.'
       },
       {
         q: 'Dalam pembagian cabang-cabang ilmu linguistik, morfologi dan sintaksis berada di bawah satu payung kajian yang sama, yaitu...',
         options: ['Fonologi', 'Semantik', 'Tata Bahasa (Gramatika)', 'Leksikografi'],
         answer: 2,
-        explanation: 'Linguistik terbagi atas fonologi, tata bahasa (gramatika), dan semantik. Tata bahasa mencakup morfologi dan sintaksis.'
+        explanation: 'Linguistik terbagi atas Fonologi, Tata Bahasa (Gramatika), dan Semantik. Tata bahasa mencakup Morfologi (struktur kata) dan Sintaksis (struktur kalimat).'
       },
       {
         q: 'Satuan lingual terkecil yang sudah memiliki makna (baik makna leksikal maupun gramatikal) disebut...',
         options: ['Fonem', 'Silabel (suku kata)', 'Morfem', 'Frasa'],
         answer: 2,
-        explanation: 'Fonem berfungsi membedakan makna dan tidak bermakna sendiri, sedangkan morfem adalah satuan gramatik terkecil yang bermakna.'
+        explanation: 'Fonem hanya berfungsi sebagai pembeda makna dan belum bermakna sendiri, sedangkan morfem adalah satuan gramatik terkecil yang sudah memiliki makna.'
       },
       {
-        q: 'Batas tertinggi satuan lingual yang menjadi objek kajian morfologi adalah...',
+        q: 'Batas tertinggi satuan lingual yang masih menjadi objek kajian morfologi adalah...',
         options: ['Morfem', 'Kata', 'Frasa', 'Klausa'],
         answer: 1,
-        explanation: 'Objek kajian terkecil morfologi adalah morfem dan objek kajian terbesarnya adalah kata; satuan di atas kata dikaji dalam sintaksis.'
+        explanation: 'Kajian morfologi dimulai dari morfem sebagai satuan terkecil dan berakhir pada kata sebagai satuan terbesar. Satuan di atas kata (frasa, klausa, kalimat) dikaji dalam sintaksis.'
       },
       {
         q: 'Perubahan fonem /s/ menjadi /ny/ pada proses pengimbuhan {meN-} + sapu → menyapu merupakan peristiwa yang dikaji dalam bidang...',
-        options: ['Morfosintaksis', 'Morfofonemik / Morfofonologi', 'Leksikologi', 'Etimologi'],
+        options: ['Morfosintaksis', 'Morfofonemik', 'Leksikologi', 'Etimologi'],
         answer: 1,
-        explanation: 'Morfofonemik atau morfofonologi mempelajari perubahan bunyi/fonem yang timbul akibat pertemuan morfem dengan morfem lain.'
+        explanation: 'Morfofonemik mengkaji perubahan fonem yang muncul akibat pertemuan morfem dengan morfem lain dalam suatu proses morfologis.'
       },
       {
-        q: 'Variasi bentuk /ber-/, /be-/, dan /bel-/ pada berjalan, bekerja, dan belajar merupakan contoh dari...',
+        q: 'Variasi bentuk /ber-/, /be-/, dan /bel-/ pada kata berjalan, bekerja, dan belajar merupakan contoh dari...',
         options: [
           'Tiga morfem yang berbeda maknanya',
           'Alomorf dari morfem {ber-}',
@@ -1810,7 +2173,7 @@
           'Proleksem serapan bahasa daerah'
         ],
         answer: 1,
-        explanation: 'Bentuk-bentuk tersebut merupakan varian wujud fonemis (alomorf) dari morfem yang sama, yaitu {ber-}.'
+        explanation: 'Ketiga bentuk tersebut memiliki fungsi dan makna gramatikal yang sama sehingga merupakan alomorf (anggota variasi) dari satu morfem yang sama, yaitu {ber-}.'
       },
       {
         q: 'Manakah di antara kelompok kata berikut yang seluruhnya mengandung alomorf /be-/ dari morfem {ber-}?',
@@ -1821,25 +2184,25 @@
           'belajar, berlindung, bersatu'
         ],
         answer: 1,
-        explanation: 'Alomorf /be-/ muncul jika bentuk dasar diawali /r/ (berunding) atau suku pertamanya berakhir dengan /er/ (bekerja, beternak).'
+        explanation: 'Alomorf /be-/ muncul apabila bentuk dasar diawali fonem /r/ (berunding → be- + runding) atau suku kata pertamanya berakhir dengan /er/ (bekerja, beternak).'
       },
       {
         q: 'Konvensi penulisan simbol {...} dalam analisis morfologi digunakan untuk menandai...',
-        options: ['Morf (wujud konkret)', 'Fonem', 'Morfem (satuan gramatik)', 'Transkripsi fonetis'],
+        options: ['Morf (wujud konkret)', 'Fonem', 'Morfem (satuan abstrak)', 'Transkripsi fonetis'],
         answer: 2,
-        explanation: 'Kurung kurawal {...} digunakan untuk menuliskan morfem, sedangkan garis miring /.../ menandai morf atau fonem.'
+        explanation: 'Kurung kurawal {...} menandai morfem sebagai satuan gramatik abstrak, sedangkan garis miring /.../ menandai morf atau fonem.'
       },
       {
         q: 'Bentuk "ku-" dan "-nya" pada kalimat "Buku itu sudah kubaca kemarin sore dan sampulnya sangat rapi" tergolong sebagai...',
         options: ['Afiks derivasional', 'Morfem bebas', 'Klitik (proklitik dan enklitik)', 'Proleksem'],
         answer: 2,
-        explanation: 'Klitik seperti ku- dan -nya melekat pada bentuk dasar dan memiliki makna/fungsi seperti kata dalam struktur sintaksis.'
+        explanation: '"ku-" adalah proklitik (menempel di depan kata) dan "-nya" adalah enklitik (menempel di belakang kata). Keduanya terikat secara fonologis tetapi memiliki fungsi sintaktis.'
       },
       {
-        q: 'Unsur terikat bermakna leksikal seperti pra-, antar-, dan swa- pada prajabatan, antarkota, dan swadaya disebut...',
+        q: 'Unsur terikat bermakna leksikal seperti maha-, tuna-, dan swa- pada kata mahasiswa, tunawisma, dan swadaya disebut...',
         options: ['Partikel penegas', 'Proleksem', 'Enklitik', 'Infiks'],
         answer: 1,
-        explanation: 'Proleksem adalah bentuk terikat yang memiliki makna leksikal dan melekat pada bentuk lain.'
+        explanation: 'Proleksem adalah bentuk terikat yang membawa makna leksikal dan hanya hadir bersama unsur lain dalam pembentukan kata kompleks.'
       }
     ];
 
@@ -1867,8 +2230,6 @@
       }
     ];
 
-    const STORAGE_KEY = 'emodul_morfologi_pdf_teks_v1';
-
     const defaultState = {
       user: null,
       currentView: 'dashboard',
@@ -1881,9 +2242,9 @@
       notifRead: false,
       announcements: [
         {
-          date: '17 Desember 2026',
+          date: '18 Desember 2026',
           title: 'Materi PDF Asli & Teks Lengkap Modul 1 Tersedia',
-          body: 'Setiap bagian di halaman Materi Pembelajaran kini menampilkan PDF asli beserta teks bacaan di bawahnya. Gunakan juga ZEP Quiz dan Google Forms untuk latihan & pengumpulan.'
+          body: 'Setiap bagian di halaman Materi Pembelajaran menampilkan PDF asli beserta teks bacaan di bawahnya. Gunakan juga ZEP Quiz dan Google Forms untuk latihan & pengumpulan.'
         },
         {
           date: '16 Desember 2026',
@@ -1915,13 +2276,9 @@
       updateDashboardUI();
     }
 
-    /* ========================================================================
-       SISTEM LOGIN WAJIB NAMA & NIM
-       ======================================================================== */
     function updateAuthUI() {
       const slot = document.getElementById('authHeaderSlot');
       const heroTitle = document.getElementById('heroGreetingTitle');
-      const heroLoginBtn = document.getElementById('heroLoginPromptBtn');
       const modal = document.getElementById('loginModal');
 
       if (appState.user && appState.user.name && appState.user.nim) {
@@ -1939,7 +2296,6 @@
           </button>
         `;
         heroTitle.textContent = `Selamat Datang, ${firstName}!`;
-        if (heroLoginBtn) heroLoginBtn.style.display = 'none';
         document.body.classList.remove('locked');
         modal.classList.remove('active');
       } else {
@@ -1999,9 +2355,6 @@
       saveState();
     }
 
-    /* ========================================================================
-       NAVIGASI SPA & INTERAKSI NAVBAR
-       ======================================================================== */
     function navigateTo(viewName) {
       appState.currentView = viewName;
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
@@ -2057,9 +2410,6 @@
       }, 1500);
     }
 
-    /* ========================================================================
-       PENCARIAN GLOBAL DI NAVBAR
-       ======================================================================== */
     const globalSearchInput = document.getElementById('globalSearchInput');
     const globalSearchResults = document.getElementById('globalSearchResults');
 
@@ -2072,16 +2422,16 @@
 
       const matches = [];
       MODULE_DATA.forEach((chap, idx) => {
-        const plainText = chap.content.replace(/<[^>]+>/g, ' ');
+        const plainText = chap.content.replace(/<[^>]*>/g, ' ');
         if (
           chap.shortTitle.toLowerCase().includes(query) ||
           chap.keywords.toLowerCase().includes(query) ||
           plainText.toLowerCase().includes(query)
         ) {
           matches.push({
-            tag: 'Materi & PDF Asli',
+            tag: 'Materi • Modul 1',
             title: chap.shortTitle,
-            snippet: `${chap.pdfUrl} — ${plainText.trim().slice(0, 75)}...`,
+            snippet: `${chap.pdfUrl} — Klik untuk membuka sub-bab materi ini`,
             action: () => {
               appState.currentChapterIndex = idx;
               navigateTo('materi');
@@ -2147,9 +2497,6 @@
       }
     });
 
-    /* ========================================================================
-       HALAMAN 1: DASBOR & PENGUMUMAN
-       ======================================================================== */
     function updateDashboardUI() {
       const totalItems = MODULE_DATA.length + 1 + TASKS_DATA.length;
       const readCount = appState.readChapters.length;
@@ -2179,7 +2526,7 @@
       const lastChap = MODULE_DATA[appState.currentChapterIndex] || MODULE_DATA[0];
       document.getElementById('lastReadTitle').textContent = lastChap.shortTitle;
       document.getElementById('lastReadMeta').textContent =
-        `Berkas: ${lastChap.pdfUrl} • Progres bacaan ${readCount}/${MODULE_DATA.length} bagian`;
+        `Penulis: Drs. Joko Santoso, M.Hum. • Progres bacaan ${readCount}/${MODULE_DATA.length} sub-bab`;
 
       if (appState.notifRead) {
         document.getElementById('notifCount').style.display = 'none';
@@ -2226,9 +2573,6 @@
       saveState();
     }
 
-    /* ========================================================================
-       HALAMAN 2: MATERI PEMBELAJARAN (PDF ASLI + TEKS LENGKAP)
-       ======================================================================== */
     function toggleChapterMenu() {
       const menu = document.getElementById('chapterDropdownMenu');
       menu.classList.toggle('open');
@@ -2243,10 +2587,7 @@
       const list = document.getElementById('chapterOptionsList');
       const q = keyword.toLowerCase();
       const filtered = MODULE_DATA.map((item, idx) => ({ ...item, idx })).filter(
-        item =>
-          item.shortTitle.toLowerCase().includes(q) ||
-          item.keywords.toLowerCase().includes(q) ||
-          item.content.toLowerCase().includes(q)
+        item => item.shortTitle.toLowerCase().includes(q) || item.keywords.toLowerCase().includes(q)
       );
 
       list.innerHTML = filtered
@@ -2283,7 +2624,7 @@
       document.getElementById('readerTitle').textContent = chap.title;
       document.getElementById('readerPdfPath').textContent = chap.pdfUrl;
 
-      document.getElementById('readerContent').innerHTML = `
+      document.getElementById('readerMediaAndProse').innerHTML = `
         <div class="pdf-toolbar">
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="${chap.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-pdf-navy">
@@ -2294,7 +2635,7 @@
             </a>
           </div>
           <span style="font-size:0.8rem; color:var(--text-secondary);">
-            Berkas PDF asli: <code>${chap.pdfUrl}</code>
+            Berkas PDF asli: <span class="code-tag">${chap.pdfUrl}</span>
           </span>
         </div>
 
@@ -2304,23 +2645,19 @@
           title="${chap.title}"
         ></iframe>
 
-        <div class="reader-body">
+        <div class="reading-prose">
           ${chap.content}
         </div>
       `;
 
       const readCount = appState.readChapters.length;
       const pct = Math.round((readCount / MODULE_DATA.length) * 100);
-      document.getElementById('materiProgressLabel').textContent = `${readCount} dari ${MODULE_DATA.length} Bagian Selesai (${pct}%)`;
+      document.getElementById('materiProgressLabel').textContent = `${readCount} dari ${MODULE_DATA.length} Sub-bab Selesai (${pct}%)`;
       document.getElementById('materiProgressBar').style.width = `${pct}%`;
 
       document.getElementById('btnPrevChapter').disabled = index === 0;
       const nextBtn = document.getElementById('btnNextChapter');
-      if (index === MODULE_DATA.length - 1) {
-        nextBtn.textContent = 'Lanjut ke Kuis Interaktif →';
-      } else {
-        nextBtn.textContent = 'Selanjutnya →';
-      }
+      nextBtn.textContent = index === MODULE_DATA.length - 1 ? 'Lanjut ke Kuis Interaktif →' : 'Selanjutnya →';
 
       filterChapterOptions('');
       saveState();
@@ -2336,9 +2673,30 @@
       }
     }
 
-    /* ========================================================================
-       HALAMAN 3: KUIS INTERAKTIF & GAME ZEP QUIZ
-       ======================================================================== */
+    function printFullModulePDF() {
+      const printArea = document.getElementById('print-container');
+      const chaptersHTML = MODULE_DATA.map(
+        chap => `
+        <div class="print-chapter">
+          <p style="font-size:9pt; color:#4A5B73; margin-bottom:4px;">${chap.breadcrumb}</p>
+          <h2 style="color:#0F2544; margin-bottom:12px;">${chap.title}</h2>
+          <div>${chap.content}</div>
+        </div>
+      `
+      ).join('');
+
+      printArea.innerHTML = `
+        <div class="print-cover">
+          <p style="font-size:10pt; font-weight:bold; color:#16325B;">MORFOLOGI BAHASA INDONESIA</p>
+          <h1 style="font-size:20pt; color:#0F2544; margin:6px 0;">Modul 1: Pengertian Morfologi &amp; Ruang Lingkupnya</h1>
+          <p style="font-size:10pt; color:#4A5B73;">Penulis: Drs. Joko Santoso, M.Hum. • Dicetak melalui E-Modul Morfologi</p>
+        </div>
+        ${chaptersHTML}
+      `;
+
+      window.print();
+    }
+
     function toggleZepEmbed() {
       const box = document.getElementById('zepEmbedBox');
       if (box) box.classList.toggle('active');
@@ -2445,9 +2803,6 @@
       renderQuiz();
     }
 
-    /* ========================================================================
-       HALAMAN 4: TUGAS ANALISIS MORFOLOGI
-       ======================================================================== */
     function renderTasks() {
       const container = document.getElementById('tasksContainer');
       let submittedCount = 0;
@@ -2533,9 +2888,6 @@
       window.open(GOOGLE_FORM_URL, '_blank', 'noopener,noreferrer');
     }
 
-    /* ========================================================================
-       INISIALISASI AWAL SAAT HALAMAN DIMUAT
-       ======================================================================== */
     (function initApp() {
       updateAuthUI();
       renderChapter(appState.currentChapterIndex);
